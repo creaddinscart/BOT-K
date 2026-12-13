@@ -57,3 +57,4 @@ MIT. Free for personal and commercial use. See [LICENSE](LICENSE).
 
 # About Web Deployment
 - You can deploy it to your own server for free, and in doing so, benefit all of humanity.
+- This project was built using SHITP STUDIO 2 (SHITP STUDIO 2 is part of SHITP)
