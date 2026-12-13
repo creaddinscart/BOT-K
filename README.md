@@ -54,3 +54,6 @@ Full documentation lives in [`docs/`](docs/):
 ## License
 
 MIT. Free for personal and commercial use. See [LICENSE](LICENSE).
+
+# About Web Deployment
+- You can deploy it to your own server for free, and in doing so, benefit all of humanity.
