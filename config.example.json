@@ -1,0 +1,42 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 3100
+  },
+  "app": {
+    "name": "BOT-K",
+    "version": "1.0.0",
+    "tagline": "Bring your own model.",
+    "customName": ""
+  },
+  "defaultProvider": "my-api",
+  "providers": {
+    "my-api": {
+      "type": "api",
+      "name": "My API",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKey": "sk-REPLACE-ME",
+      "model": "gpt-4o-mini",
+      "temperature": 0.7,
+      "maxTokens": 2048
+    },
+    "ollama": {
+      "type": "local",
+      "name": "Ollama Local",
+      "preset": "ollama",
+      "baseUrl": "http://localhost:11434",
+      "model": "llama3.2",
+      "temperature": 0.7,
+      "maxTokens": 2048
+    },
+    "lmstudio": {
+      "type": "local",
+      "name": "LM Studio Local",
+      "preset": "lmstudio",
+      "baseUrl": "http://localhost:1234/v1",
+      "model": "local-model",
+      "temperature": 0.7,
+      "maxTokens": 2048
+    }
+  }
+}

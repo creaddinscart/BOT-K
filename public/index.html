@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BOT-K v1.0.0 - Bring your own API or local model. A free, self-hosted chat workspace." />
+  <title>BOT-K - Chat Workspace</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="top">
+    <div class="in">
+      <a class="brand" href="/">BOT-K</a>
+      <span class="crumbs">/ Studio / <span id="crumbTitle">Chat</span></span>
+      <span class="links">
+        <select id="providerSelect" class="provider-select" aria-label="Active provider"></select>
+        <a href="#" id="settingsBtn">Settings</a>
+        <span class="offbadge">FREE</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="shell">
+    <aside class="side" id="sidebar">
+      <a class="wiki-title" href="#">BOT-K<span>Chat Workspace &middot; v1.0.0</span></a>
+      <button class="new-chat" id="newChatBtn">+ New conversation</button>
+      <div class="grp">Conversations</div>
+      <div class="sidesearch"><input id="sessionSearch" type="text" placeholder="Filter conversations..." autocomplete="off" /></div>
+      <ul class="navlist" id="sessions"></ul>
+      <div class="side-foot">
+        <span class="status" id="status"><i></i> Connecting</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header>
+        <button class="icon-btn" id="toggleSidebar" aria-label="Toggle sidebar">&#9776;</button>
+        <h1 id="chatTitle">New conversation</h1>
+        <p class="sub" id="chatSubtitle">Bring your own model.</p>
+        <p class="identity">Assistant: <span id="aiNameDisplay">BOT-K</span></p>
+        <p class="meta">
+          <span id="metaProvider">No provider selected</span>
+          <span id="metaModel">&mdash;</span>
+          <span>Streaming</span>
+          <span>MIT License</span>
+        </p>
+      </header>
+
+      <section class="messages" id="messages"></section>
+
+      <div class="composer-block">
+        <div class="composer">
+          <textarea id="input" rows="1" placeholder="Message BOT-K..." aria-label="Message input"></textarea>
+          <button class="send-btn" id="sendBtn" aria-label="Send message">Send</button>
+        </div>
+        <p class="hint">Enter to send &middot; Shift+Enter for a new line &middot; Responses stream live</p>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="in">
+      <span>BOT-K v1.0.0</span>
+      <span>Free to use &middot; MIT License</span>
+      <span class="right">Bring your own model.</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2>Settings</h2>
+          <p>Manage the models BOT-K can talk to.</p>
+        </div>
+        <button class="icon-btn" id="closeSettings" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="identity-block">
+          <div class="column-head"><span>Assistant identity</span></div>
+          <div class="identity-edit">
+            <span class="identity-fixed">BOT-K #</span>
+            <input id="aiCustomName" type="text" maxlength="40" placeholder="custom name" autocomplete="off" />
+          </div>
+          <p class="identity-note">The name always begins with <strong>BOT-K #</strong>. Only the text after the hash can be changed. Leave empty to use the plain name BOT-K.</p>
+        </div>
+        <div class="settings-grid">
+          <div class="providers-column">
+            <div class="column-head">
+              <span>Providers</span>
+              <button class="small-btn" id="addProviderBtn">+ Add</button>
+            </div>
+            <div class="provider-list" id="providerList"></div>
+          </div>
+          <div class="editor-column" id="editorColumn"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span class="foot-note">Stored locally on this machine. BOT-K never uploads your keys.</span>
+        <div class="foot-actions">
+          <button class="ghost-btn" id="cancelSettings">Cancel</button>
+          <button class="primary-btn" id="saveSettings">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
